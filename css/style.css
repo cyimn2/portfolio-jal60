@@ -30,14 +30,15 @@ figure { margin: 0; }
 }
 .page > * { position: absolute; }
 
-/* 1920보다 넓은 화면: 히어로 가장자리 1px 스트립을 좌우로 연장 */
+/* 1920보다 넓은 화면: 히어로 가장자리를 거울 반사 → 가장자리 색으로 페이드한 확장 이미지로 연장
+   (1px 스트립 반복은 콘크리트 질감이 가로 줄무늬로 깨져 보여서 교체) */
 .page::before,
 .page::after {
-  content: ""; position: absolute; top: 0; width: 3000px; height: 1080px;
-  background-repeat: repeat-x; background-size: 1px 1080px;
+  content: ""; position: absolute; top: 0; width: 960px; height: 1080px;
+  background: no-repeat 0 0 / 960px 1080px;
 }
-.page::before { left: -3000px; background-image: url("../assets/hero-edge-l.png"); }
-.page::after  { left: 1920px;  background-image: url("../assets/hero-edge-r.png"); }
+.page::before { left: -960px; background-image: url("../assets/hero-ext-l.jpg"); }
+.page::after  { left: 1920px; background-image: url("../assets/hero-ext-r.jpg"); }
 
 /* ---------- HERO ---------- */
 .hero-bg { left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
